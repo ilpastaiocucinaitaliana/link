@@ -138,15 +138,13 @@
     <h3>Tu pedido</h3>
     <div id="lineas"></div>
     <div class="total"><span>Total</span><span id="tTotal">$0</span></div>
-    <p class="nota-pago">Pagás al retirar: efectivo, tarjeta o QR.</p>
+    <p class="nota-pago">Pagás al retirar: efectivo, tarjeta o QR. Cuando el local confirme, te avisamos acá y por WhatsApp a qué hora pasar.</p>
 
     <form id="form" autocomplete="on">
       <label for="fNombre">Nombre</label>
       <input id="fNombre" name="name" required maxlength="60" autocomplete="name">
       <label for="fTel">WhatsApp</label>
       <input id="fTel" name="tel" type="tel" required inputmode="tel" placeholder="11 2345-6789" autocomplete="tel">
-      <label for="fRetiro">Horario de retiro</label>
-      <select id="fRetiro" required></select>
       <label for="fNota">Aclaraciones (opcional)</label>
       <textarea id="fNota" maxlength="300" placeholder="Ej: sin queso, cubiertos, etc."></textarea>
       <input class="hp" id="fWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -166,7 +164,7 @@
 <script>
 /* ================= CONFIG ================= */
 // Pegar acá la URL de la implementación de Apps Script (termina en /exec)
-const API_URL = "PEGAR_URL_APPS_SCRIPT_AQUI";
+const API_URL = "https://script.google.com/macros/s/AKfycbyEZcAj-JokrHPT15kszozdr8z2opWQeyGdr-Dh0ktm0gECSAx36CDP0puNFTyvN8Bf/exec";
 const WHATSAPP_LOCAL = "5491122806075";
 
 /* Productos para llevar (tomados de menu.html). Para sacar uno, borrar su línea. */
@@ -347,15 +345,10 @@ async function cargarInfo() {
 }
 
 function pintarHorarios() {
-  const s = $("fRetiro");
-  let h = "";
-  if (infoLocal && infoLocal.ok && !infoLocal.pausado) {
-    if (infoLocal.abierto) h += `<option value="ASAP">Lo antes posible (~${infoLocal.demora} min)</option>`;
-    (infoLocal.horarios || []).forEach(x => h += `<option value="${x}">${x} h</option>`);
-  }
-  s.innerHTML = h || `<option value="">Sin horarios disponibles</option>`;
-  $("btnEnviar").disabled = !h;
-  $("fError").textContent = h ? "" : (infoLocal && infoLocal.mensaje ? infoLocal.mensaje + ". " : "") + "Ahora no estamos tomando pedidos para llevar.";
+  // El horario de retiro lo pone el local al confirmar. Solo se bloquea si el local está cerrado o en pausa.
+  const cerrado = infoLocal && infoLocal.ok && !infoLocal.abierto;
+  $("btnEnviar").disabled = !!cerrado;
+  $("fError").textContent = cerrado ? infoLocal.mensaje + ". Ahora no estamos tomando pedidos para llevar." : "";
 }
 
 /* ================= ENVÍO ================= */
@@ -367,7 +360,7 @@ async function enviar(e) {
   if (!items.length) return;
   const datos = {
     nombre: $("fNombre").value.trim(), tel: $("fTel").value.trim(),
-    retiro: $("fRetiro").value, nota: $("fNota").value.trim(),
+    retiro: "ASAP", nota: $("fNota").value.trim(),
     items, web: $("fWeb").value
   };
   guardar("pastaio_cliente", { nombre: datos.nombre, tel: datos.tel });
