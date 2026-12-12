@@ -124,6 +124,73 @@
     .sec h2{ font-size:1.7rem; }
   }
 </style>
+<style id="il-pastaio-tricolore">
+/* ===== il pastaio · colores italianos (verde, blanco y rojo) ===== */
+:root{
+  --it-verde:#0B6B3A; --it-verde-osc:#08502B; --it-verde-claro:#EEF5F0;
+  --it-rojo:#C1272D; --it-rojo-osc:#9E1F25;
+  --it-bandera-verde:#009246; --it-bandera-rojo:#CE2B37;
+  --it-blanco:#FFFFFF; --it-fondo:#FAFBF9; --it-tinta:#1F2A24; --it-gris:#5B6760; --it-linea:#DCE4DE;
+}
+.it-band, .hero::before, footer::before{
+  content:""; display:block; height:6px;
+  background:linear-gradient(90deg,var(--it-bandera-verde) 0%,var(--it-bandera-verde) 33.34%,#fff 33.34%,#fff 66.66%,var(--it-bandera-rojo) 66.66%,var(--it-bandera-rojo) 100%);
+}
+.hero{ position:relative; }
+.hero::before{ position:absolute; left:0; right:0; top:0; box-shadow:0 1px 0 var(--it-linea); }
+footer{ position:relative; }
+footer::before{ position:absolute; left:0; right:0; top:0; }
+
+:root{
+  --dark:var(--it-verde-osc); --dark2:var(--it-verde);
+  --terracota:var(--it-rojo); --terra-osc:var(--it-verde);
+  --oro:var(--it-rojo); --oro-osc:var(--it-rojo); --oro-claro:#FFFFFF;
+  --crema:var(--it-fondo); --crema-clara:var(--it-blanco);
+  --texto:var(--it-tinta); --gris-desc:var(--it-gris);
+}
+body{ background:var(--it-fondo); }
+.hero{ background:var(--it-blanco); color:var(--it-tinta); padding:54px 20px 40px; border-bottom:1px solid var(--it-linea); }
+.hero img.logo{ filter:none; opacity:1; }
+.hero .tag{ color:var(--it-verde); font-weight:700; }
+.hero .address{ color:var(--it-gris); }
+.btn-oro{ background:var(--it-verde); color:#fff; border-color:var(--it-verde); }
+.btn-oro:hover{ background:var(--it-verde-osc); color:#fff; border-color:var(--it-verde-osc); }
+.btn-outline{ color:var(--it-verde); border-color:var(--it-verde); background:#fff; }
+.btn-outline:hover{ color:#fff; background:var(--it-verde); border-color:var(--it-verde); }
+.hero-cta .btn-outline:last-child{ color:var(--it-rojo); border-color:var(--it-rojo); }
+.hero-cta .btn-outline:last-child:hover{ color:#fff; background:var(--it-rojo); }
+.esecutivo{ border:2px solid var(--it-verde); outline:1px solid var(--it-rojo); outline-offset:-8px; background:#fff; }
+.es-left{ border-right:1px dashed var(--it-linea); }
+.es-left .num, .es-left .hora{ color:var(--it-rojo); }
+.es-left h2{ color:var(--it-verde); }
+.es-left .precio{ color:var(--it-rojo); }
+.es-right p{ border-bottom:1px dotted var(--it-linea); }
+.es-right p::before{ background:var(--it-rojo); }
+.sec .num{ color:var(--it-rojo); }
+.sec h2{ color:var(--it-verde); }
+.sec h2 em{ color:var(--it-rojo); }
+.tile{ background:#fff; border:1px solid var(--it-linea); }
+.tile:hover{ border-color:var(--it-verde); box-shadow:0 10px 22px -14px rgba(8,80,43,.45); }
+.tile .ic{ background:var(--it-verde-claro); color:var(--it-verde); border:1px solid rgba(11,107,58,.25); }
+.tile .t b{ color:var(--it-verde); }
+.tile .t span{ color:var(--it-gris); }
+.tile .ar{ color:var(--it-rojo); }
+.tile.main{ background:var(--it-verde); border-color:var(--it-verde); }
+.tile.main .ic{ background:#fff; color:var(--it-verde); border-color:#fff; }
+.tile.main .t b{ color:#fff; }
+.tile.main .t span{ color:rgba(255,255,255,.82); }
+.tile.main .ar{ color:#fff; }
+.gallery img{ border:1px solid var(--it-linea); }
+.glossary{ border:1px solid var(--it-linea); background:#fff; }
+.glossary summary{ color:var(--it-verde); }
+.glossary summary::after{ color:var(--it-rojo); }
+.gloss-body{ border-top:1px dashed var(--it-linea); }
+.gloss-cat{ color:var(--it-rojo); }
+.slogan{ color:var(--it-verde); }
+footer{ background:var(--it-verde-osc); color:rgba(255,255,255,.78); padding-top:36px; }
+footer .signature{ color:#fff; }
+footer a{ color:#fff; text-decoration:underline; text-decoration-color:rgba(255,255,255,.4); }
+</style>
 </head>
 <body>
   <header class="hero">
