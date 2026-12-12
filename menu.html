@@ -249,6 +249,62 @@
   footer .info { font-style: italic; font-size: .88rem; margin-top: 8px; }
   footer .info a { color: rgba(241,230,200,.6); text-decoration: none; }
   footer .info a:hover { color: var(--oro-claro); }
+
+  /* ===== carta: precio pegado al nombre, sin $ ni puntos; negrita solo en lo destacado ===== */
+  .menu-cat li .row { display: block; margin: 0; }
+  .menu-cat li .name { font-weight: 400; font-style: italic; font-size: 1.08rem; white-space: normal; }
+  .menu-cat li.top .name { font-weight: 700; }
+  .menu-cat li .price { font-family: 'PT Serif', serif; font-weight: 700; font-style: normal; font-size: .88rem; color: var(--oro-osc); margin-left: .35em; white-space: nowrap; }
+  .menu-cat li.simple { margin-bottom: 9px; }
+  .menu-cat li.sub { font-size: .68rem; letter-spacing: .28em; text-transform: uppercase; color: var(--oro-osc); margin: 22px 0 10px; }
+  .menu-cat li.sub:first-child { margin-top: 0; }
+  .menu-cat li.nota { font-style: italic; color: var(--gris-desc); font-size: .92rem; margin-top: 4px; }
+  .destacados { padding: 40px 0 6px; }
+  .destacados .num { display: block; font-family: 'Amatic SC', sans-serif; font-weight: 700; font-size: 1.3rem; color: var(--oro-osc); letter-spacing: .3em; margin-bottom: 12px; text-align: center; }
+  .caja { border: 1.5px solid var(--oro); outline: 1px solid var(--terracota); outline-offset: -6px; background: var(--crema-clara); padding: 22px 22px 8px; margin: 0 0 22px; border-radius: 2px; }
+  .caja-etq { display: block; font-size: .64rem; letter-spacing: .32em; text-transform: uppercase; color: var(--oro-osc); margin-bottom: 10px; }
+  .caja-item { margin-bottom: 14px; }
+  .caja-item .row { margin: 0; }
+  .caja-item .name { font-style: italic; font-weight: 700; font-size: 1.35rem; color: var(--terra-osc); }
+  .caja-item .price { font-weight: 700; font-size: 1.05rem; color: var(--oro-osc); margin-left: .4em; white-space: nowrap; }
+  .caja-item .desc { margin: 3px 0 0; font-style: italic; color: var(--gris-desc); font-size: .92rem; }
+  .caja-item.flagged .name::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--terracota); transform: rotate(45deg); margin-right: 8px; vertical-align: middle; }
+
+  /* ===== estilo papel (igual que la carta impresa) ===== */
+  :root { --crema:#f4ede2; --crema-clara:#faf6ee; --texto:#4a2c1d; --terra-osc:#4a2c1d; --terracota:#8a5a3c; --oro:#a8834a; --oro-osc:#a8834a; --oro-claro:#a8834a; --gris-desc:#6e5a4b; --linea:#cdb995; }
+  body { background: var(--crema); color: var(--texto); }
+  .hero { background: var(--crema); color: var(--texto); padding: 34px 20px 26px; border-bottom: 1px solid var(--linea); }
+  .hero img.logo { filter: none; opacity: 1; width: min(300px, 74vw); padding: 0; border: 1px solid var(--oro); outline: 1px solid var(--oro); outline-offset: 4px; margin: 6px auto 16px; }
+  .hero .tag { color: var(--oro-osc); font-family: 'PT Serif', serif; font-style: italic; letter-spacing: .08em; text-transform: none; font-size: 1.02rem; margin: 10px 0 14px; }
+  .hero .address { color: var(--gris-desc); }
+  .hero .address a { color: var(--oro-osc); }
+  .btn-oro { background: var(--texto); color: var(--crema); border-color: var(--texto); }
+  .btn-oro:hover { background: transparent; color: var(--texto); }
+  .btn-outline { color: var(--texto); border-color: var(--texto); }
+  .btn-outline:hover { border-color: var(--oro); color: var(--oro-osc); }
+  .catnav { background: rgba(244,237,226,.97); border-bottom: 1px solid var(--linea); }
+  .catnav a { color: var(--gris-desc); font-family: Helvetica, Arial, sans-serif; font-size: .64rem; }
+  .catnav a:hover { color: var(--texto); }
+  .menu-cat { border-top: none; padding: 34px 0 6px; }
+  .menu-cat .num { display: none; }
+  .menu-cat h2 { font-family: Helvetica, Arial, sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: .04em; text-transform: uppercase; color: var(--texto); border-bottom: 1.2px solid var(--texto); padding-bottom: 6px; margin: 0 0 18px; }
+  .menu-cat h2 em { font-family: 'PT Serif', serif; font-style: italic; font-weight: 400; text-transform: none; color: var(--oro-osc); font-size: 1.2rem; letter-spacing: 0; }
+  .menu-cat li { border-bottom: 1px solid transparent; }
+  .menu-cat li:not(.simple):not(.nota):not(.sub)::after { content: ""; display: block; width: 55%; border-bottom: 1px solid var(--linea); margin-top: 10px; }
+  .menu-cat li .name { color: var(--texto); font-style: normal; }
+  .menu-cat li .price { color: var(--oro-osc); font-family: Helvetica, Arial, sans-serif; font-size: .86rem; }
+  .menu-cat li .desc { font-family: Helvetica, Arial, sans-serif; font-size: .8rem; }
+  .destacados .num { font-family: Helvetica, Arial, sans-serif; font-size: .68rem; letter-spacing: .32em; text-transform: uppercase; font-weight: 400; }
+  .caja { background: var(--crema-clara); border: 1px solid var(--texto); outline: 1px solid var(--oro); outline-offset: -5px; }
+  .caja-etq { font-family: Helvetica, Arial, sans-serif; }
+  .caja-item .name { color: var(--texto); }
+  .caja-item .price { color: var(--texto); font-family: Helvetica, Arial, sans-serif; }
+  .caja-item .desc { font-family: Helvetica, Arial, sans-serif; font-size: .85rem; }
+  .consiglio-note { border-top: 1px solid var(--linea); }
+  footer { background: var(--crema); color: var(--gris-desc); border-top: 1px solid var(--linea); }
+  footer .signature { color: var(--texto); }
+  footer .info a { color: var(--gris-desc); }
+  footer .info a:hover { color: var(--oro-osc); }
 </style>
 </head>
 <body>
@@ -260,452 +316,376 @@
       <a href="https://wa.me/5491122806075" target="_blank" rel="noopener">WhatsApp 11 2280-6075</a> &middot;
       <a href="https://instagram.com/ilpastaiocucinaitaliana" target="_blank" rel="noopener">@ilpastaiocucinaitaliana</a></p>
     <div class="hero-cta">
-      <a href="#antipasti" class="btn btn-oro">Ver Menú</a>
+      <a href="#della-casa" class="btn btn-oro">Ver Menú</a>
       <a href="https://wa.me/5491122806075?text=Hola%2C%20quiero%20hacer%20una%20reserva" target="_blank" rel="noopener" class="btn btn-outline">Reservar por WhatsApp</a>
     </div>
   </header>
 
   <nav class="catnav">
+    <a href="#della-casa">Della Casa</a>
     <a href="#antipasti">Antipasti</a>
-      <a href="#insalate">Insalate</a>
-      <a href="#risotto">Risotto</a>
-      <a href="#pasta-fatta">Pasta Fatta a Mano</a>
-      <a href="#pasta-secca">Pasta Secca</a>
-      <a href="#secondi">Secondi</a>
-      <a href="#dolci">Dolci</a>
-      <a href="#caffe">Caffè e Digestivi</a>
-      <a href="#da-bere">Da Bere</a>
-      <a href="#cocktails">Cocktails</a>
-      <a href="#vini">Vini</a>
+    <a href="#focacce">Focacce</a>
+    <a href="#pasta-ripiena">Pasta Ripiena</a>
+    <a href="#pasta-casa">Pasta della Casa</a>
+    <a href="#pasta-secca">Pasta Secca</a>
+    <a href="#secondi">Secondi</a>
+    <a href="#risotto">Risotto</a>
+    <a href="#insalate">Insalate</a>
+    <a href="#dolci">Dolci</a>
+    <a href="#caffe">Caffè</a>
+    <a href="#vini">Vini</a>
+    <a href="#cocktails">Cocktails</a>
+    <a href="#da-bere">Da Bere</a>
+    <a href="#digestivi">Digestivi</a>
   </nav>
 
   <div class="wrap">
+    <section class="destacados" id="della-casa">
+      <span class="num">della casa</span>
+      <div class="caja">
+        <span class="caja-etq">Della tradizione</span>
+        <div class="caja-item"><p class="row"><span class="name">Ossobuco in Umido della Tradizione</span> <span class="price">35.500</span></p><p class="desc">Ossobuco braseado sobre risotto al azafrán, con manteca y parmesano.</p></div>
+      </div>
+      <div class="caja">
+        <span class="caja-etq">Fatta a mano</span>
+        <div class="caja-item"><p class="row"><span class="name">Lasagna alla Bolognese</span> <span class="price">29.000</span></p><p class="desc">Pasta artesanal al huevo en capas, con ragú de carne de ternera, salsa blanca, muzzarella y parmesano gratinado.</p></div>
+        <div class="caja-item flagged"><p class="row"><span class="name">Tajarin con Polpette</span> <span class="price">27.000</span></p><p class="desc">Tajarín al huevo con polpette caseras en salsa filetto.</p></div>
+      </div>
+    </section>
+
     <section class="menu-cat" id="antipasti">
       <span class="num">01</span>
-      <h2>Anti<em>pasti</em></h2>
+      <h2>Antipasti</h2>
       <ul>
-          <li>
-          <div class="row"><span class="name">Bruschetta al Pomodoro</span><span class="dots"></span><span class="price">$13.500</span></div>
-          <p class="desc">pan de campo, cherry, albahaca y fior di latte.</p>
+          <li class="top">
+          <p class="row"><span class="name">Burrata con Salsa Caponata</span> <span class="price">19.500</span></p>
+          <p class="desc">burrata fresca sobre caponata de berenjena, tomate, apio y aceitunas negras.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Bruschetta Prosciutto e Brie</span><span class="dots"></span><span class="price">$16.000</span></div>
-          <p class="desc">jamón crudo, queso brie, pera caramelizada y rúcula.</p>
+          <p class="row"><span class="name">Provoleta con le Pupaccë</span> <span class="price">18.500</span></p>
+          <p class="desc">provoleta gratinada cubierta de morrones.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Parmigiana di Melanzane</span><span class="dots"></span><span class="price">$14.000</span></div>
-          <p class="desc">berenjena, albahaca, muzzarella y parmigiano.</p>
+          <p class="row"><span class="name">Peperonata Rustica</span> <span class="price">14.500</span></p>
+          <p class="desc">pan de campo tostado con peperonata de morrones y fior di latte.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Peperonata Rustica</span><span class="dots"></span><span class="price">$13.500</span></div>
-          <p class="desc">peperonata, pan de campo y stracciatella.</p>
-        </li>
-          <li>
-          <div class="row"><span class="name">Burrata con Salsa Caponata</span><span class="dots"></span><span class="price">$18.000</span></div>
-          <p class="desc">burrata fresca con caponata de berenjenas.</p>
-        </li>
-          <li>
-          <div class="row"><span class="name">Focaccia Norcina</span><span class="dots"></span><span class="price">$18.000</span></div>
-          <p class="desc">jamón crudo, fior di latte, rúcula y tomate.</p>
-        </li>
-          <li>
-          <div class="row"><span class="name">Focaccia alla Felice</span><span class="dots"></span><span class="price">$18.000</span></div>
-          <p class="desc">mortadela, rúcula, pesto y stracciatella.</p>
+          <p class="row"><span class="name">Parmigiana di Melanzane</span> <span class="price">15.000</span></p>
+          <p class="desc">capas de berenjena, salsa pomodoro, muzzarella, parmesano y albahaca.</p>
         </li>
           <li class="flagged">
-          <div class="row"><span class="name">Polenta alla Piemontese</span><span class="dots"></span><span class="price">$15.000</span></div>
-          <p class="desc">bastones de polenta con salsa bagna cauda.</p>
-        </li>
-          <li>
-          <div class="row"><span class="name">Provoleta</span><span class="dots"></span><span class="price">$17.000</span></div>
-          <p class="desc">provolone gratinado.</p>
+          <p class="row"><span class="name">Polenta alla Piemontese</span> <span class="price">16.000</span></p>
+          <p class="desc">bastones de polenta con bagna cauda.</p>
         </li>
       </ul>
     </section>
 
-    <section class="menu-cat" id="insalate">
+    <section class="menu-cat" id="focacce">
       <span class="num">02</span>
-      <h2>Insa<em>late</em></h2>
+      <h2>Focacce e <em>Bruschette</em></h2>
       <ul>
           <li>
-          <div class="row"><span class="name">Insalata Caesar</span><span class="dots"></span><span class="price">$21.500</span></div>
-          <p class="desc">mix de verdes, croutons, queso y salsa de anchoas.</p>
+          <p class="row"><span class="name">Focaccia Norcina</span> <span class="price">19.500</span></p>
+          <p class="desc">focaccia de la casa con jamón crudo, fior di latte, rúcula y tomate.</p>
+        </li>
+          <li class="top">
+          <p class="row"><span class="name">Focaccia alla Felice</span> <span class="price">19.500</span></p>
+          <p class="desc">focaccia de la casa con mortadela con pistacho, fior di latte, pesto y rúcula.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Insalata Dolce Vita</span><span class="dots"></span><span class="price">$26.000</span></div>
-          <p class="desc">rúcula, jamón crudo, queso brie, pera caramelizada y nueces.</p>
+          <p class="row"><span class="name">Bruschetta al Pomodoro</span> <span class="price">14.500</span></p>
+          <p class="desc">pan de campo con tomate perita, albahaca y aceite de oliva.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Insalata Mediterranea</span><span class="dots"></span><span class="price">$22.500</span></div>
-          <p class="desc">penne rigate, brócoli, choclo, cherry y aceitunas.</p>
+          <p class="row"><span class="name">Bruschetta Prosciutto e Brie</span> <span class="price">17.500</span></p>
+          <p class="desc">pan de campo con jamón crudo, queso brie y pera caramelizada.</p>
         </li>
       </ul>
     </section>
 
-    <section class="menu-cat" id="risotto">
+    <section class="menu-cat" id="pasta-ripiena">
       <span class="num">03</span>
-      <h2>Ri<em>sotto</em></h2>
+      <h2>Pasta <em>Ripiena</em></h2>
       <ul>
           <li>
-          <div class="row"><span class="name">Risotto ai Frutti di Mare</span><span class="dots"></span><span class="price">$27.500</span></div>
-          <p class="desc">azafrán, frutos de mar, cebolla y vino blanco.</p>
+          <p class="row"><span class="name">Ravioli di Ossobuco</span> <span class="price">28.000</span></p>
+          <p class="desc">pasta artesanal rellena de ossobuco braseado, con manteca de salvia.</p>
+        </li>
+          <li class="top">
+          <p class="row"><span class="name">Cappellacci di Zucca</span> <span class="price">24.500</span></p>
+          <p class="desc">pasta artesanal rellena de cabutia y parmesano, en crema de hongos con ragú de hongos.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Risotto ai Funghi</span><span class="dots"></span><span class="price">$28.500</span></div>
-          <p class="desc">champignon, portobello, hongos de pino y aceite de trufa.</p>
+          <p class="row"><span class="name">Sorrentino Prosciutto e Formaggio</span> <span class="price">26.000</span></p>
+          <p class="desc">pasta artesanal rellena de jamón y queso, con salsa pomodoro.</p>
+        </li>
+          <li>
+          <p class="row"><span class="name">Ravioli di Ricotta e Formaggio</span> <span class="price">26.000</span></p>
+          <p class="desc">pasta artesanal rellena de ricota y parmesano, con salsa pomodoro.</p>
+        </li>
+          <li>
+          <p class="row"><span class="name">Tortelloni di Pollo e Spinaci</span> <span class="price">28.000</span></p>
+          <p class="desc">pasta artesanal rellena de pollo y espinaca, con salsa filetto y cherry asados.</p>
         </li>
       </ul>
     </section>
 
-    <section class="menu-cat" id="pasta-fatta">
+    <section class="menu-cat" id="pasta-casa">
       <span class="num">04</span>
-      <h2>Pasta Fatta a <em>Mano</em></h2>
+      <h2>Pasta della <em>Casa</em></h2>
       <ul>
-          <li>
-          <div class="row"><span class="name">Cappellacci di Zucca</span><span class="dots"></span><span class="price">$23.000</span></div>
-          <p class="desc">relleno de calabaza y queso, en crema de hongos y trufa.</p>
+          <li class="top">
+          <p class="row"><span class="name">Gnocchi di Barbabietola ai 4 Formaggi</span> <span class="price">26.500</span></p>
+          <p class="desc">ñoquis de remolacha en salsa de cuatro quesos.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Cavatelli di Campagna</span><span class="dots"></span><span class="price">$22.000</span></div>
-          <p class="desc">brócoli, berenjena, cherry, aceituna negra y almendra tostada.</p>
+          <p class="row"><span class="name">Linguine Nere al Profumo di Mare e Limone</span> <span class="price">26.000</span></p>
+          <p class="desc">pasta artesanal a la tinta de calamar, frutos de mar y crema de limón.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Fetuccine al Pomodoro</span><span class="dots"></span><span class="price">$18.500</span></div>
-          <p class="desc">salsa de tomate y albahaca.</p>
+          <p class="row"><span class="name">Gnocchi di Patata alla Bolognese</span> <span class="price">20.500</span></p>
+          <p class="desc">ñoquis de papa con ragú de carne de ternera y salsa filetto.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Gnocchi di Patata alla Bolognese</span><span class="dots"></span><span class="price">$19.000</span></div>
-          <p class="desc">crema de leche y salsa de tomate.</p>
+          <p class="row"><span class="name">Cavatelli di Campagna</span> <span class="price">24.000</span></p>
+          <p class="desc">pasta artesanal con brócoli, berenjena, cherry asados, aceitunas negras, salsa pomodoro y almendras tostadas.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Gnocchi di Barbabietola ai 4 Formaggi</span><span class="dots"></span><span class="price">$24.500</span></div>
-          <p class="desc">ñoquis de remolacha con salsa de cuatro quesos.</p>
+          <p class="row"><span class="name">Trofie al Pesto</span> <span class="price">22.000</span></p>
+          <p class="desc">pasta artesanal con pesto de albahaca, nueces, parmesano y aceite de oliva.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Lasagne al Ragú</span><span class="dots"></span><span class="price">$27.000</span></div>
-          <p class="desc">bolognesa, salsa blanca, muzzarella y parmesano.</p>
-        </li>
-          <li>
-          <div class="row"><span class="name">Linguine al Nero di Seppia</span><span class="dots"></span><span class="price">$24.000</span></div>
-          <p class="desc">frutos de mar, tinta de calamar y manteca de limón.</p>
-        </li>
-          <li>
-          <div class="row"><span class="name">Ravioli di Ossobuco</span><span class="dots"></span><span class="price">$26.000</span></div>
-          <p class="desc">relleno de ossobuco, manteca de salvia.</p>
-        </li>
-          <li>
-          <div class="row"><span class="name">Ravioli di Ricotta e Formaggio</span><span class="dots"></span><span class="price">$24.000</span></div>
-          <p class="desc">ricota, queso, nuez moscada y salsa pomodoro.</p>
-        </li>
-          <li>
-          <div class="row"><span class="name">Sorrentino Prosciutto e Formaggio</span><span class="dots"></span><span class="price">$24.000</span></div>
-          <p class="desc">jamón, muzzarella y salsa tomate.</p>
-        </li>
-          <li class="flagged">
-          <div class="row"><span class="name">Tajarin con Polpette</span><span class="dots"></span><span class="price">$25.000</span></div>
-          <p class="desc">albóndigas caseras en salsa de tomate.</p>
-        </li>
-          <li>
-          <div class="row"><span class="name">Tortelloni di Pollo e Spinaci</span><span class="dots"></span><span class="price">$26.000</span></div>
-          <p class="desc">pollo y espinaca, cherry asado y albahaca fresca.</p>
-        </li>
-          <li>
-          <div class="row"><span class="name">Trofie al Pesto</span><span class="dots"></span><span class="price">$20.600</span></div>
-          <p class="desc">albahaca, parmesano, nueces y aceite de oliva.</p>
+          <p class="row"><span class="name">Fetuccine al Pomodoro</span> <span class="price">20.000</span></p>
+          <p class="desc">pasta artesanal al huevo con salsa pomodoro y albahaca.</p>
         </li>
       </ul>
     </section>
 
     <section class="menu-cat" id="pasta-secca">
       <span class="num">05</span>
-      <h2>Pasta <em>Secca</em></h2>
+      <h2>Pasta <em>Secca italiana Rummo</em></h2>
       <ul>
-          <li>
-          <div class="row"><span class="name">Rigatoni all&#x27;Amatriciana</span><span class="dots"></span><span class="price">$20.600</span></div>
-          <p class="desc">panceta, parmesano, cherry asado y salsa de tomate.</p>
-        </li>
-          <li>
-          <div class="row"><span class="name">Penne alla Carbonara</span><span class="dots"></span><span class="price">$20.600</span></div>
-          <p class="desc">panceta, parmesano, yemas de huevo y pimienta.</p>
-        </li>
-          <li>
-          <div class="row"><span class="name">Spaghetti alla Puttanesca</span><span class="dots"></span><span class="price">$20.600</span></div>
-          <p class="desc">anchoas, aceitunas, alcaparras, cherry y peperoncino.</p>
-        </li>
+          <li class="simple"><p class="row"><span class="name">Rigatoni all'Amatriciana</span></p><p class="desc">pasta corta con panceta, parmesano, cherry y salsa de tomate.</p></li>
+          <li class="simple"><p class="row"><span class="name">Penne alla Carbonara</span></p><p class="desc">pasta corta con yemas, panceta, parmesano y pimienta.</p></li>
+          <li class="simple"><p class="row"><span class="name">Spaghetti alla Puttanesca</span></p><p class="desc">pasta larga con anchoas, aceitunas negras, alcaparras, cherry y peperoncino.</p></li>
+          <li class="nota">Pasta secca · cada una <span class="price">22.000</span></li>
       </ul>
     </section>
 
     <section class="menu-cat" id="secondi">
       <span class="num">06</span>
-      <h2>Se<em>condi</em></h2>
+      <h2>Secondi</h2>
+      <ul>
+          <li class="top flagged">
+          <p class="row"><span class="name">Filetto di Salmone</span> <span class="price">34.500</span></p>
+          <p class="desc">salmón rosado con papas, cherry asados, alcaparras y aceitunas negras.</p>
+        </li>
+          <li>
+          <p class="row"><span class="name">Milanese con spaghetti alla panna</span> <span class="price">26.000</span></p>
+          <p class="desc">milanesa de peceto con spaghetti a la crema.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="menu-cat" id="risotto">
+      <span class="num">07</span>
+      <h2>Risotto</h2>
+      <ul>
+          <li class="top">
+          <p class="row"><span class="name">Risotto ai Funghi</span> <span class="price">31.000</span></p>
+          <p class="desc">arroz carnaroli con ragú de champignon, portobello y hongos de pino, parmesano y aceite de trufa.</p>
+        </li>
+          <li>
+          <p class="row"><span class="name">Risotto ai Frutti di Mare</span> <span class="price">29.500</span></p>
+          <p class="desc">arroz carnaroli al azafrán con frutos de mar y langostinos.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="menu-cat" id="insalate">
+      <span class="num">08</span>
+      <h2>Insalate</h2>
       <ul>
           <li>
-          <div class="row"><span class="name">Filetto di Salmone</span><span class="dots"></span><span class="price">$32.000</span></div>
-          <p class="desc">papa rústica, aceitunas negras, alcaparras y tomate cherry.</p>
-        </li>
-          <li class="flagged">
-          <div class="row"><span class="name">Involtini di Manzo in Umido</span><span class="dots"></span><span class="price">$27.000</span></div>
-          <p class="desc">finas láminas de carne rellenas de ajo y romero, cocidas en salsa de tomates frescos y salvia. Acompañadas con puré de papas.</p>
+          <p class="row"><span class="name">Insalata Dolce Vita</span> <span class="price">28.000</span></p>
+          <p class="desc">rúcula, jamón crudo, pera caramelizada, tomates secos y parmesano.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Milanesa con Spaghetti y Crema</span><span class="dots"></span><span class="price">$24.000</span></div>
-          <p class="desc">spaghetti y salsa de crema.</p>
+          <p class="row"><span class="name">Insalata Caesar</span> <span class="price">23.000</span></p>
+          <p class="desc">mix de lechugas, pollo, croutons, parmesano y aderezo caesar.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Ossobuco in Umido della Tradizione</span><span class="dots"></span><span class="price">$33.000</span></div>
-          <p class="desc">arroz cremoso, gremolata, ajo y limón.</p>
+          <p class="row"><span class="name">Insalata Mediterranea</span> <span class="price">24.500</span></p>
+          <p class="desc">penne rigate, brócoli, rúcula, choclo, cherry, aceitunas negras y parmesano en escamas.</p>
         </li>
       </ul>
     </section>
 
     <section class="menu-cat" id="dolci">
-      <span class="num">07</span>
-      <h2><em>Dolci</em></h2>
+      <span class="num">09</span>
+      <h2>Dolci</h2>
+      <div class="caja">
+        <span class="caja-etq">Il dolce della casa</span>
+        <div class="caja-item"><p class="row"><span class="name">Tiramisú</span> <span class="price">14.000</span></p><p class="desc">Bizcochos de vainilla, café con Marsala y queso mascarpone.</p></div>
+      </div>
       <ul>
-          <li>
-          <div class="row"><span class="name">Affogato</span><span class="dots"></span><span class="price">$11.500</span></div>
-          
+          <li class="top flagged">
+          <p class="row"><span class="name">Panna Cotta con Frutti di Bosco</span> <span class="price">13.000</span></p>
+          <p class="desc">postre piamontés a base de crema, con frutos del bosque.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Cannoli Siciliani</span><span class="dots"></span><span class="price">$11.000</span></div>
-          <p class="desc">ricota, azúcar impalpable y chocolate rallado.</p>
+          <p class="row"><span class="name">Profitterol</span> <span class="price">13.000</span></p>
+          <p class="desc">bombas rellenas de crema pastelera, con ganache de chocolate.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Fragole alla Panna</span><span class="dots"></span><span class="price">$10.500</span></div>
-          <p class="desc">frutillas con crema chantilly.</p>
+          <p class="row"><span class="name">Cannoli Siciliani</span> <span class="price">12.000</span></p>
+          <p class="desc">masa crocante rellena de crema de ricota con trocitos de chocolate.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Gelato</span><span class="dots"></span><span class="price">$9.500</span></div>
-          
+          <p class="row"><span class="name">Gelato</span> <span class="price">10.500</span></p>
+          <p class="desc">helado artesanal, consultá los sabores del día.</p>
+        </li>
+          <li>
+          <p class="row"><span class="name">Fragole alla Panna</span> <span class="price">11.500</span></p>
+          <p class="desc">frutillas frescas con crema chantilly.</p>
         </li>
           <li class="flagged">
-          <div class="row"><span class="name">Panna Cotta al Caffè</span><span class="dots"></span><span class="price">$12.000</span></div>
-          <p class="desc">crema, leche y café.</p>
-        </li>
-          <li class="flagged">
-          <div class="row"><span class="name">Panna Cotta con Frutti di Bosco</span><span class="dots"></span><span class="price">$12.000</span></div>
-          <p class="desc">crema, leche y frutos del bosque.</p>
+          <p class="row"><span class="name">Panna Cotta al Caffè</span> <span class="price">13.000</span></p>
+          <p class="desc">postre piamontés a base de crema de café.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Profitterol</span><span class="dots"></span><span class="price">$12.000</span></div>
-          <p class="desc">crema pastelera y ganache de chocolate.</p>
-        </li>
-          <li>
-          <div class="row"><span class="name">Tiramisú</span><span class="dots"></span><span class="price">$13.000</span></div>
-          <p class="desc">mascarpone, café y vainillas.</p>
+          <p class="row"><span class="name">Affogato</span> <span class="price">12.500</span></p>
+          <p class="desc">helado de crema con un espresso caliente.</p>
         </li>
       </ul>
     </section>
 
     <section class="menu-cat" id="caffe">
-      <span class="num">08</span>
-      <h2>Caffè e <em>Digestivi</em></h2>
-      <ul>
-          <li>
-          <div class="row"><span class="name">Espresso</span><span class="dots"></span><span class="price">$4.500</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Espresso Doppio</span><span class="dots"></span><span class="price">$5.900</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Macchiato</span><span class="dots"></span><span class="price">$4.500</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Americano</span><span class="dots"></span><span class="price">$5.200</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Cappuccino</span><span class="dots"></span><span class="price">$6.300</span></div>
-
-        </li>
-          <li>
-          <div class="row"><span class="name">Caffè Latte</span><span class="dots"></span><span class="price">$5.900</span></div>
-
-        </li>
-          <li>
-          <div class="row"><span class="name">Té Inti</span><span class="dots"></span><span class="price">$5.000</span></div>
-
-        </li>
-          <li>
-          <div class="row"><span class="name">Limoncello</span><span class="dots"></span><span class="price">$9.500</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Amaretto di Saronno</span><span class="dots"></span><span class="price">$9.500</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Vecchio Amaro del Capo</span><span class="dots"></span><span class="price">$9.500</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Anís Shami</span><span class="dots"></span><span class="price">$8.500</span></div>
-          
-        </li>
-      </ul>
-    </section>
-
-    <section class="menu-cat" id="da-bere">
-      <span class="num">09</span>
-      <h2>Da <em>Bere</em></h2>
-      <ul>
-          <li>
-          <div class="row"><span class="name">7Up</span><span class="dots"></span><span class="price">$4.800</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">7Up Free</span><span class="dots"></span><span class="price">$4.800</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Acqua Gasata</span><span class="dots"></span><span class="price">$4.400</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Acqua Naturale</span><span class="dots"></span><span class="price">$4.400</span></div>
-
-        </li>
-          <li>
-          <div class="row"><span class="name">Acqua Saporita</span><span class="dots"></span><span class="price">$4.500</span></div>
-          <p class="desc">saborizada.</p>
-        </li>
-          <li>
-          <div class="row"><span class="name">Acqua di Sifone</span><span class="dots"></span><span class="price">$3.000</span></div>
-          <p class="desc">sifón.</p>
-        </li>
-          <li>
-          <div class="row"><span class="name">Pepsi</span><span class="dots"></span><span class="price">$4.800</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Pepsi Black</span><span class="dots"></span><span class="price">$4.800</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Limonada</span><span class="dots"></span><span class="price">$6.500</span></div>
-
-        </li>
-          <li>
-          <div class="row"><span class="name">Jarra de Limonada</span><span class="dots"></span><span class="price">$13.000</span></div>
-
-        </li>
-          <li>
-          <div class="row"><span class="name">Exprimido de Naranja</span><span class="dots"></span><span class="price">$6.500</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Stella Artois</span><span class="dots"></span><span class="price">$6.000</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Peroni</span><span class="dots"></span><span class="price">$6.000</span></div>
-          
-        </li>
-      </ul>
-    </section>
-
-    <section class="menu-cat" id="cocktails">
       <span class="num">10</span>
-      <h2><em>Cocktails</em></h2>
+      <h2>Caffè</h2>
       <ul>
-          <li>
-          <div class="row"><span class="name">Americano</span><span class="dots"></span><span class="price">$11.000</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Aperol Spritz</span><span class="dots"></span><span class="price">$11.000</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Bellini</span><span class="dots"></span><span class="price">$11.000</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Boulevardier</span><span class="dots"></span><span class="price">$11.000</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Cynar Julep</span><span class="dots"></span><span class="price">$11.000</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Gin Tonic</span><span class="dots"></span><span class="price">$11.000</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Milano-Torino</span><span class="dots"></span><span class="price">$11.000</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Negroni</span><span class="dots"></span><span class="price">$11.000</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Negroni Sbagliato</span><span class="dots"></span><span class="price">$11.000</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Vodka Martini</span><span class="dots"></span><span class="price">$11.000</span></div>
-          
-        </li>
+          <li class="simple"><span class="name">Espresso</span> <span class="price">4.900</span></li>
+          <li class="simple"><span class="name">Macchiato</span> <span class="price">4.900</span></li>
+          <li class="simple"><span class="name">Espresso Doppio</span> <span class="price">6.400</span></li>
+          <li class="simple"><span class="name">Americano</span> <span class="price">5.600</span></li>
+          <li class="simple"><span class="name">Cappuccino</span> <span class="price">6.800</span></li>
+          <li class="simple"><span class="name">Caffè Latte</span> <span class="price">6.400</span></li>
+          <li class="simple"><span class="name">Té Inti</span> <span class="price">5.400</span></li>
       </ul>
     </section>
 
     <section class="menu-cat" id="vini">
       <span class="num">11</span>
-      <h2><em>Vini</em></h2>
+      <h2>Vini</h2>
+      <div class="caja">
+        <span class="caja-etq">La cantina</span>
+        <div class="caja-item"><p class="row"><span class="name">Bressia Piel Negra</span> <span class="price">90.500</span></p></div>
+      </div>
       <ul>
-          <li>
-          <div class="row"><span class="name">Alaris Chardonnay</span><span class="dots"></span><span class="price">$14.500</span></div>
-          
+          <li class="sub">Rossi</li>
+          <li class="simple"><span class="name">Bressia Profundo</span> <span class="price">59.500</span></li>
+          <li class="simple"><span class="name">Trapiche Medalla Malbec</span> <span class="price">39.000</span></li>
+          <li class="simple top"><span class="name">Fond de Cave Reserva Malbec</span> <span class="price">18.500</span></li>
+          <li class="simple"><span class="name">Trapiche Reserva Malbec</span> <span class="price">16.000</span></li>
+          <li class="simple"><span class="name">Putruele Reserva Malbec</span> <span class="price">15.500</span></li>
+          <li class="simple"><span class="name">Don David Malbec</span> <span class="price">15.500</span></li>
+          <li class="simple"><span class="name">Fond de Cave Malbec</span> <span class="price">15.000</span></li>
+          <li class="sub">Bianchi e Rosati</li>
+          <li class="simple"><span class="name">Bressia Lágrima Canela (rosé)</span> <span class="price">73.500</span></li>
+          <li class="simple top"><span class="name">Fond de Cave Reserva Chardonnay</span> <span class="price">18.500</span></li>
+          <li class="simple"><span class="name">Putruele Chardonnay</span> <span class="price">15.500</span></li>
+          <li class="sub">Bollicine</li>
+          <li class="simple top"><span class="name">Chandon Délice</span> <span class="price">58.500</span></li>
+          <li class="simple"><span class="name">Costa &amp; Pampa Extra Brut</span> <span class="price">47.500</span></li>
+          <li class="simple"><span class="name">Costa &amp; Pampa Extra Brut Rosé</span> <span class="price">47.500</span></li>
+          <li class="sub">Al Calice</li>
+          <li class="simple"><span class="name">Copa de Vino Malbec</span> <span class="price">7.000</span></li>
+          <li class="simple"><span class="name">Copa de Espumante</span> <span class="price">8.000</span></li>
+      </ul>
+    </section>
+
+    <section class="menu-cat" id="cocktails">
+      <span class="num">12</span>
+      <h2>Cocktails</h2>
+      <ul>
+          <li class="nota">Todos los cocktails <span class="price">12.000</span></li>
+          <li class="sub">Aperitivi</li>
+          <li class="top flagged">
+          <p class="row"><span class="name">Aperol Spritz</span></p>
+          <p class="desc">Aperol, espumante y soda.</p>
+        </li>
+          <li class="top flagged">
+          <p class="row"><span class="name">Negroni</span></p>
+          <p class="desc">gin, Campari y vermut rosso.</p>
         </li>
           <li>
-          <div class="row"><span class="name">El Esteco Blanc de Noir</span><span class="dots"></span><span class="price">$22.000</span></div>
-          
+          <p class="row"><span class="name">Rosato Spritz</span></p>
+          <p class="desc">Aperitivo Rosato Ramazzotti, espumante y soda.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Fond de Cave Malbec</span><span class="dots"></span><span class="price">$14.000</span></div>
-          
+          <p class="row"><span class="name">Negroni Sbagliato</span></p>
+          <p class="desc">Campari, vermut rosso y espumante.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Don David Malbec</span><span class="dots"></span><span class="price">$14.500</span></div>
-          
+          <p class="row"><span class="name">Americano</span></p>
+          <p class="desc">Campari, vermut rosso y soda.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Trapiche Reserva Malbec</span><span class="dots"></span><span class="price">$15.000</span></div>
-          
+          <p class="row"><span class="name">Milano-Torino</span></p>
+          <p class="desc">Campari y vermut rosso.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Fond de Cave Reserva Malbec</span><span class="dots"></span><span class="price">$17.000</span></div>
-          
+          <p class="row"><span class="name">Vermouth Rosso</span></p>
+          <p class="desc">vermut rosso con soda y naranja.</p>
+        </li>
+          <li class="sub">Classici</li>
+          <li>
+          <p class="row"><span class="name">Cynar Julep</span></p>
+          <p class="desc">Cynar, pomelo, menta y limón.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Trapiche Medalla Malbec</span><span class="dots"></span><span class="price">$36.000</span></div>
-          
+          <p class="row"><span class="name">Gin Tonic</span></p>
+          <p class="desc">gin, tónica y cítricos.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Bressia Profundo</span><span class="dots"></span><span class="price">$55.000</span></div>
-          
+          <p class="row"><span class="name">Dry Martini</span></p>
+          <p class="desc">gin y vermut dry.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Bressia Lágrima Canela</span><span class="dots"></span><span class="price">$68.000</span></div>
-          
+          <p class="row"><span class="name">Vodka Martini</span></p>
+          <p class="desc">vodka y vermut dry.</p>
         </li>
           <li>
-          <div class="row"><span class="name">Bressia Piel Negra</span><span class="dots"></span><span class="price">$84.000</span></div>
-          
+          <p class="row"><span class="name">Fernet con Cola</span></p>
+          <p class="desc">fernet y cola.</p>
         </li>
-          <li>
-          <div class="row"><span class="name">Copa de Vino (Malbec)</span><span class="dots"></span><span class="price">$6.500</span></div>
-          
-        </li>
-          <li>
-          <div class="row"><span class="name">Copa de Espumante</span><span class="dots"></span><span class="price">$7.500</span></div>
-          
-        </li>
+      </ul>
+    </section>
+
+    <section class="menu-cat" id="da-bere">
+      <span class="num">13</span>
+      <h2>Da <em>Bere</em></h2>
+      <ul>
+          <li class="simple"><span class="name">Jarra de Limonada</span> <span class="price">14.000</span></li>
+          <li class="simple"><span class="name">Limonada</span> <span class="price">7.000</span></li>
+          <li class="simple"><span class="name">Exprimido de Naranja</span> <span class="price">7.000</span></li>
+          <li class="simple"><p class="row"><span class="name">Peroni Nastro Azzurro</span> <span class="price">9.000</span></p><p class="desc">botella 330 cc</p></li>
+          <li class="simple"><p class="row"><span class="name">Stella Artois</span> <span class="price">6.500</span></p><p class="desc">lata 473 cc</p></li>
+          <li class="simple"><p class="row"><span class="name">Gaseosas</span> <span class="price">5.200</span></p><p class="desc">Pepsi · Pepsi Black · 7Up · 7Up Free</p></li>
+          <li class="simple"><p class="row"><span class="name">Acqua</span> <span class="price">4.800</span></p><p class="desc">gasata o naturale</p></li>
+          <li class="simple"><span class="name">Acqua Saporita</span> <span class="price">4.900</span></li>
+          <li class="simple"><span class="name">Acqua di Sifone</span> <span class="price">3.200</span></li>
+      </ul>
+    </section>
+
+    <section class="menu-cat" id="digestivi">
+      <span class="num">14</span>
+      <h2>Digestivi</h2>
+      <ul>
+          <li class="simple"><span class="name">Vecchio Amaro del Capo</span> <span class="price">10.500</span></li>
+          <li class="simple"><span class="name">Liquore Strega</span> <span class="price">10.500</span></li>
+          <li class="simple"><span class="name">Cognac</span> <span class="price">10.500</span></li>
+          <li class="simple"><span class="name">Anís</span> <span class="price">9.200</span></li>
       </ul>
     </section>
 
@@ -714,7 +694,7 @@
 
   <footer>
     <div class="signature">il pastaio</div>
-    <div class="info">Emilio Mitre 383, Caballito — <a href="https://instagram.com/ilpastaiocucinaitaliana" target="_blank" rel="noopener">@ilpastaiocucinaitaliana</a> · Cubierto $3.000 p/p</div>
+    <div class="info">Emilio Mitre 383, Caballito — <a href="https://instagram.com/ilpastaiocucinaitaliana" target="_blank" rel="noopener">@ilpastaiocucinaitaliana</a> · Coperto 3.000 por persona</div>
   </footer>
 
 </body>
