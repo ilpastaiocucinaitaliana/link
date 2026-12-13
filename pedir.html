@@ -97,6 +97,76 @@
   .hero{position:relative}
   .back-home{position:absolute;top:16px;left:18px;font-style:italic;font-size:.85rem;color:#E4C87A;text-decoration:none;opacity:.85}
 </style>
+<style id="il-pastaio-tricolore">
+/* ===== il pastaio · colores italianos (verde, blanco y rojo) ===== */
+:root{
+  --it-verde:#0B6B3A; --it-verde-osc:#08502B; --it-verde-claro:#EEF5F0;
+  --it-rojo:#C1272D; --it-rojo-osc:#9E1F25;
+  --it-bandera-verde:#009246; --it-bandera-rojo:#CE2B37;
+  --it-blanco:#FFFFFF; --it-fondo:#FAFBF9; --it-tinta:#1F2A24; --it-gris:#5B6760; --it-linea:#DCE4DE;
+}
+.it-band, .hero::before, footer::before{
+  content:""; display:block; height:6px;
+  background:linear-gradient(90deg,var(--it-bandera-verde) 0%,var(--it-bandera-verde) 33.34%,#fff 33.34%,#fff 66.66%,var(--it-bandera-rojo) 66.66%,var(--it-bandera-rojo) 100%);
+}
+.hero{ position:relative; }
+.hero::before{ position:absolute; left:0; right:0; top:0; box-shadow:0 1px 0 var(--it-linea); }
+footer{ position:relative; }
+footer::before{ position:absolute; left:0; right:0; top:0; }
+
+:root{
+  --dark:var(--it-verde-osc); --dark2:var(--it-verde);
+  --terracota:var(--it-rojo); --terra-osc:var(--it-verde);
+  --oro:var(--it-verde); --oro-osc:var(--it-rojo); --oro-claro:#FFFFFF;
+  --crema:var(--it-fondo); --crema-clara:var(--it-blanco);
+  --texto:var(--it-tinta); --gris-desc:var(--it-gris); --verde:var(--it-verde);
+}
+body{ background:var(--it-fondo); }
+.hero{ background:var(--it-blanco); color:var(--it-tinta); padding-top:44px; border-bottom:1px solid var(--it-linea); }
+.hero img.logo{ filter:none; opacity:1; }
+.hero h1{ color:var(--it-verde); }
+.hero .sub{ color:var(--it-gris); }
+.back-home{ color:var(--it-verde); top:18px; }
+.estado-local{ border-color:var(--it-linea); color:var(--it-gris); }
+.estado-local.abierto{ border-color:var(--it-verde); color:var(--it-verde); background:var(--it-verde-claro); }
+.estado-local.cerrado{ border-color:var(--it-rojo); color:var(--it-rojo); background:#FDF1F1; }
+.catnav{ background:rgba(255,255,255,.97); border-bottom:1px solid var(--it-linea); }
+.catnav a{ color:var(--it-gris); }
+.catnav a:hover{ color:var(--it-verde); }
+.cat{ border-top:1px solid var(--it-linea); }
+.cat h2{ color:var(--it-verde); }
+.cat h2 em{ color:var(--it-rojo); }
+.item{ border-bottom:1px dotted var(--it-linea); }
+.item .price{ color:var(--it-rojo); }
+.step button{ border-color:var(--it-verde); color:var(--it-verde); background:#fff; }
+.step button.mas{ background:var(--it-verde); color:#fff; border-color:var(--it-verde); }
+.barra{ background:linear-gradient(rgba(250,251,249,0),rgba(250,251,249,.96) 30%); }
+.barra button{ background:var(--it-verde); color:#fff; box-shadow:0 6px 18px rgba(8,80,43,.3); }
+.barra button b{ color:#fff; }
+.capa{ background:rgba(10,30,18,.5); }
+.hoja{ background:#fff; }
+.hoja h3{ color:var(--it-verde); }
+.linea{ border-bottom:1px dotted var(--it-linea); }
+.linea .ctrl button{ border-color:var(--it-verde); color:var(--it-verde); background:#fff; }
+.total{ color:var(--it-verde); }
+label{ color:var(--it-verde); }
+input,select,textarea{ border:1px solid var(--it-linea); }
+input:focus,select:focus,textarea:focus{ outline:2px solid rgba(11,107,58,.35); border-color:var(--it-verde); }
+.btn-enviar{ background:var(--it-rojo); color:#fff; }
+.error{ color:var(--it-rojo-osc); }
+.estado .num{ color:var(--it-rojo); }
+.estado h2{ color:var(--it-verde); }
+.pasos::before{ background:var(--it-linea); }
+.paso i{ background:#fff; border-color:var(--it-linea); }
+.paso.ok i{ background:var(--it-verde); border-color:var(--it-verde); color:#fff; }
+.paso.ok{ color:var(--it-verde); }
+.resumen{ background:#fff; border:1px solid var(--it-linea); }
+.acciones a,.acciones button{ border-color:var(--it-verde); color:var(--it-verde); background:#fff; }
+.acciones .wa{ background:var(--it-verde); color:#fff; border-color:var(--it-verde); }
+footer{ background:var(--it-verde-osc); color:rgba(255,255,255,.78); padding-top:36px; }
+footer .signature{ color:#fff; }
+footer a{ color:#fff; }
+</style>
 </head>
 <body>
 
