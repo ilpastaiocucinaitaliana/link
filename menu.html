@@ -7,7 +7,7 @@
 <title>il pastaio — Menú</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=PT+Serif:ital,wght@0,400;0,400;1,400;1,700&family=Sacramento&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Sacramento&display=swap" rel="stylesheet">
 <style>
   :root {
     --dark: #241207;
@@ -308,6 +308,67 @@
   .hero{ position:relative; }
   .back-home{ position:absolute; top:16px; left:18px; font-style:italic; font-size:.85rem; color:var(--oro-claro); text-decoration:none; opacity:.85; }
   .back-home:hover{ opacity:1; text-decoration:underline; }
+</style>
+<style id="il-pastaio-tricolore">
+/* ===== il pastaio · colores italianos (verde, blanco y rojo) ===== */
+:root{
+  --it-verde:#0B6B3A; --it-verde-osc:#08502B; --it-verde-claro:#EEF5F0;
+  --it-rojo:#C1272D; --it-rojo-osc:#9E1F25;
+  --it-bandera-verde:#009246; --it-bandera-rojo:#CE2B37;
+  --it-blanco:#FFFFFF; --it-fondo:#FAFBF9; --it-tinta:#1F2A24; --it-gris:#5B6760; --it-linea:#DCE4DE;
+}
+.it-band, .hero::before, footer::before{
+  content:""; display:block; height:6px;
+  background:linear-gradient(90deg,var(--it-bandera-verde) 0%,var(--it-bandera-verde) 33.34%,#fff 33.34%,#fff 66.66%,var(--it-bandera-rojo) 66.66%,var(--it-bandera-rojo) 100%);
+}
+.hero{ position:relative; }
+.hero::before{ position:absolute; left:0; right:0; top:0; box-shadow:0 1px 0 var(--it-linea); }
+footer{ position:relative; }
+footer::before{ position:absolute; left:0; right:0; top:0; }
+
+:root{
+  --crema:var(--it-fondo); --crema-clara:var(--it-blanco); --texto:var(--it-tinta);
+  --terra-osc:var(--it-verde); --terracota:var(--it-rojo);
+  --oro:var(--it-verde); --oro-osc:var(--it-rojo); --oro-claro:var(--it-verde);
+  --gris-desc:var(--it-gris); --linea:var(--it-linea);
+  --dark:var(--it-verde-osc); --dark2:var(--it-verde);
+}
+body{ background:var(--it-fondo); }
+.hero{ background:var(--it-blanco); padding-top:44px; border-bottom:1px solid var(--it-linea); }
+.hero img.logo{ border:1.5px solid var(--it-verde); outline:1px solid var(--it-rojo); outline-offset:4px; }
+.hero .tag{ color:var(--it-verde); }
+.hero .address{ color:var(--it-gris); }
+.hero .address a{ color:var(--it-rojo); }
+.back-home{ color:var(--it-verde); top:18px; }
+.btn-oro{ background:var(--it-verde); color:#fff; border-color:var(--it-verde); }
+.btn-oro:hover{ background:var(--it-verde-osc); color:#fff; }
+.btn-outline{ color:var(--it-verde); border-color:var(--it-verde); background:#fff; }
+.btn-outline:hover{ background:var(--it-verde); color:#fff; border-color:var(--it-verde); }
+.catnav{ background:rgba(255,255,255,.97); border-bottom:1px solid var(--it-linea); box-shadow:inset 0 -3px 0 -1px transparent; }
+.catnav a{ color:var(--it-gris); }
+.catnav a:hover, .catnav a.nav-highlight{ color:var(--it-verde); }
+.menu-cat h2{ color:var(--it-verde); border-bottom:2px solid var(--it-verde); }
+.menu-cat h2 em{ color:var(--it-rojo); }
+.menu-cat li .name{ color:var(--it-tinta); }
+.menu-cat li .price{ color:var(--it-rojo); }
+.menu-cat li.sub{ color:var(--it-rojo); }
+.menu-cat li .desc{ color:var(--it-gris); }
+.menu-cat li:not(.simple):not(.nota):not(.sub)::after{ border-bottom:1px solid var(--it-linea); }
+.menu-cat li.flagged .name::before, .caja-item.flagged .name::before, .consiglio-note::before{ background:var(--it-rojo); }
+.destacados .num{ color:var(--it-rojo); }
+.caja{ background:#fff; border:2px solid var(--it-verde); outline:1px solid var(--it-rojo); outline-offset:-7px; }
+.caja-etq{ color:var(--it-rojo); }
+.caja-item .name{ color:var(--it-verde); }
+.caja-item .price{ color:var(--it-rojo); }
+.executive-box{ background:#fff; border:2px solid var(--it-verde); outline:1px solid var(--it-rojo); }
+.executive-box h2{ color:var(--it-verde); }
+.executive-box .price, .executive-box .num, .executive-box .sub{ color:var(--it-rojo); }
+.feature-photo-box, .dish-photo{ background-color:var(--it-verde-claro); border-color:var(--it-linea); }
+.consiglio-note{ border-top:1px solid var(--it-linea); }
+footer{ background:var(--it-verde-osc); color:rgba(255,255,255,.78); border-top:none; padding-top:40px; }
+footer .signature{ color:#fff; }
+footer .info a{ color:#fff; }
+footer .info a:hover{ color:#fff; text-decoration:underline; }
 </style>
 </head>
 <body>
