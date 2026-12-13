@@ -191,14 +191,16 @@ footer{ background:var(--it-verde-osc); color:rgba(255,255,255,.78); padding-top
 footer .signature{ color:#fff; }
 footer a{ color:#fff; text-decoration:underline; text-decoration-color:rgba(255,255,255,.4); }
 .gallery .slides{ display:grid; }
-.gallery .slide{ grid-area:1/1; opacity:0; animation:ip-fade 20s ease-in-out infinite both; }
+.gallery .slide{ grid-area:1/1; opacity:0; animation:ip-fade 24s ease-in-out infinite both; }
 .gallery .slide:nth-child(1){ animation-delay:0s; }
 .gallery .slide:nth-child(2){ animation-delay:4s; }
 .gallery .slide:nth-child(3){ animation-delay:8s; }
 .gallery .slide:nth-child(4){ animation-delay:12s; }
 .gallery .slide:nth-child(5){ animation-delay:16s; }
-@keyframes ip-fade{ 0%{opacity:0} 5%{opacity:1} 20%{opacity:1} 25%{opacity:0} 100%{opacity:0} }
+.gallery .slide:nth-child(6){ animation-delay:20s; }
+@keyframes ip-fade{ 0%{opacity:0} 4%{opacity:1} 17%{opacity:1} 21%{opacity:0} 100%{opacity:0} }
 @media (prefers-reduced-motion: reduce){ .gallery .slide{ animation:none; } .gallery .slide:first-child{ opacity:1; } }
+.reel{ display:flex; justify-content:center; }
 </style>
 </head>
 <body>
@@ -257,6 +259,7 @@ footer a{ color:#fff; text-decoration:underline; text-decoration-color:rgba(255,
       <div class="gallery">
         <div class="slides">
           <figure class="slide"><img src="pasta-variedad.jpg" alt="Tajarin con polpette"><figcaption>Pasta fresca, hecha a mano</figcaption></figure>
+          <figure class="slide"><img src="risotto-hongos.jpg" alt="Risotto de hongos"><figcaption>Risotto de hongos con aceite de trufa</figcaption></figure>
           <figure class="slide"><img src="gnocchi.jpg" alt="Gnocchi di barbabietola ai 4 formaggi"><figcaption>Gnocchi di barbabietola ai 4 formaggi</figcaption></figure>
           <figure class="slide"><img src="ossobuco.jpg" alt="Ossobuco con risotto"><figcaption>Ossobuco con risotto</figcaption></figure>
           <figure class="slide"><img src="rigatoni.jpg" alt="Rigatoni all'amatriciana"><figcaption>Rigatoni all'amatriciana</figcaption></figure>
@@ -265,6 +268,17 @@ footer a{ color:#fff; text-decoration:underline; text-decoration-color:rgba(255,
         <figure><img src="hombre-pasta-bn.jpg" alt="Mesa con ossobuco, risotto, burrata y cannoli"><figcaption>Así se disfruta en il pastaio</figcaption></figure>
       </div>
     </section>
+
+    <section class="sec">
+      <span class="num">in cucina</span>
+      <h2>Miralo <em>en video</em></h2>
+      <div class="reel">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgbALubp19x/?utm_source=ig_embed" data-instgrm-version="14" style="margin:0 auto; max-width:400px; width:100%; min-width:280px;">
+          <a href="https://www.instagram.com/reel/DgbALubp19x/" target="_blank" rel="noopener">Ver el video en Instagram</a>
+        </blockquote>
+      </div>
+    </section>
+    <script async src="https://www.instagram.com/embed.js"></script>
 
     <section class="sec">
       <span class="num">glossario</span>
