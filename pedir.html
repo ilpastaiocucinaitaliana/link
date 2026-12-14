@@ -167,6 +167,11 @@ footer{ background:var(--it-verde-osc); color:rgba(255,255,255,.78); padding-top
 footer .signature{ color:#fff; }
 footer a{ color:#fff; }
 </style>
+<style id="efectivo-10">
+.total.efvo{font-size:1rem;margin:0 0 6px;color:var(--it-verde)}
+.total.efvo small{font-weight:400;font-size:.75rem;opacity:.85}
+.barra button b small{display:block;font-size:.72rem;font-weight:400;opacity:.9;text-align:right}
+</style>
 </head>
 <body>
 
@@ -211,7 +216,8 @@ footer a{ color:#fff; }
     <h3>Tu pedido</h3>
     <div id="lineas"></div>
     <div class="total"><span>Total</span><span id="tTotal">$0</span></div>
-    <p class="nota-pago">Pagás al retirar: efectivo, tarjeta o QR. Cuando el local confirme, te avisamos acá y por WhatsApp a qué hora pasar.</p>
+    <div class="total efvo"><span>Pagando en efectivo <small>(10% off)</small></span><span id="tEfvo">$0</span></div>
+    <p class="nota-pago">Pagás al retirar: en efectivo tenés 10% de descuento; también tarjeta o QR. Cuando el local confirme, te avisamos acá y por WhatsApp a qué hora pasar.</p>
 
     <form id="form" autocomplete="on">
       <label for="fNombre">Nombre</label>
@@ -338,6 +344,8 @@ let timerEstado = null;
 
 const $ = id => document.getElementById(id);
 const fmt = n => "$" + n.toLocaleString("es-AR");
+const DESC_EFECTIVO = 0.10;                                   // 10% pagando en efectivo
+const efvo = n => Math.round(n * (1 - DESC_EFECTIVO));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const guardar = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const leer = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
@@ -391,7 +399,7 @@ function totales() {
 function actualizarBarra() {
   const { cant, total } = totales();
   $("bCant").textContent = cant;
-  $("bTotal").textContent = fmt(total);
+  $("bTotal").innerHTML = fmt(total) + "<small>efectivo " + fmt(efvo(total)) + "</small>";
   $("barra").classList.toggle("oculta", cant === 0 || pedidoActual != null);
 }
 
@@ -405,6 +413,7 @@ function pintarLineas() {
   }
   $("lineas").innerHTML = h || "<p class='nota-pago'>Tu pedido está vacío.</p>";
   $("tTotal").textContent = fmt(totales().total);
+  $("tEfvo").textContent = fmt(efvo(totales().total));
   if (!h) cerrarHoja();
 }
 
@@ -439,7 +448,7 @@ async function enviar(e) {
   if (!items.length) return;
   const datos = {
     nombre: $("fNombre").value.trim(), tel: $("fTel").value.trim(),
-    retiro: "ASAP", nota: $("fNota").value.trim(),
+    retiro: "ASAP", nota: ("💵 Efectivo (10% off): " + fmt(efvo(totales().total)) + ($("fNota").value.trim() ? "\n" + $("fNota").value.trim() : "")).slice(0, 300),
     items, web: $("fWeb").value
   };
   guardar("pastaio_cliente", { nombre: datos.nombre, tel: datos.tel });
@@ -486,7 +495,7 @@ function mostrarEstado(p) {
   $("eTexto").textContent = x;
   for (let i = 1; i <= 4; i++) $("p" + i).classList.toggle("ok", e.paso >= i);
   $("eResumen").innerHTML = (p.detalle || "").split("\n").map(esc).join("<br>") +
-    `<br><b>Total: ${fmt(p.total || 0)}</b> · Retiro: ${esc(p.retiro || "")}`;
+    `<br><b>Total: ${fmt(p.total || 0)}</b> · En efectivo: <b>${fmt(efvo(p.total || 0))}</b> (10% off) · Retiro: ${esc(p.retiro || "")}`;
   $("eWa").href = "https://wa.me/" + WHATSAPP_LOCAL + "?text=" + encodeURIComponent("Hola! Consulta por mi pedido para llevar #" + p.id);
   if (p.estado === "ENTREGADO" || p.estado === "RECHAZADO") { clearInterval(timerEstado); guardar("pastaio_pedido", null); }
 }
